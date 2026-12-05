@@ -77,6 +77,9 @@ Disepakati 5 Desember 2026. Satu mekanisme untuk ukuran, tambahan berharga, dura
 - Stok, modal, dan bagi hasil mengikuti pilihan. Pilihan yang dibeli disimpan di nota, supaya nota lama tetap benar bila menu diubah. Laporan bisa merinci pilihan yang terjual.
 - Pilihan tidak boleh mematikan fitur lain (kemasan, diskon, harga karyawan), berbeda dengan majoo.
 - Produk lama yang dibuat terpisah (Pijat 60 Menit dan Pijat 90 Menit) tetap jalan; menggabungkannya boleh, tidak dipaksa.
+- **Usulan dari bazar KMH, sesudah 7 Desember 2026: Selalu tanyakan ke pelanggan.** Sakelar per kelompok pilihan di Ubah Produk, misalnya gula di Americano. Bila menyala, mengetuk produk di Kasir langsung membuka jendela pilihan, supaya pilihan tidak terlewat dan stok gula serta Pilihan yang Terjual tetap benar. Bawaannya mati, jadi produk lain tetap satu ketukan.
+  - Yang perlu diuji: penggabungan baris dengan pilihan yang sama, fokus TalkBack saat jendela terbuka dan kembali ke produk sesudah ditutup, dan kecepatan kasir saat antrean panjang.
+  - Isian baru masuk ke data katalog yang sudah ada, jadi bentuk sinkron tidak berubah. Perkiraan setengah hari termasuk tes otomatis.
 
 ### Konsep UI dan UX
 
