@@ -138,6 +138,10 @@ PeKa masih beta karena tampilan dan cara pakainya belum dirancang menyeluruh. Fi
   - Apakah bulan yang sudah lewat dikunci, dan siapa yang boleh membukanya.
   - Siapa yang boleh membatalkan nota dari periode yang sudah ditutup. Arah yang sudah ada: kasir hanya shift sendiri yang masih buka, selebihnya pengelola.
   - Cara mencatatnya: nota tetap dihitung di bulan asalnya, dan pembatalan dicatat sebagai pengurang penjualan di tanggal pembatalan.
+- **Usulan: cadangan lewat berkas, dibahas bersama sistem akun.** Dua tombol di Pengaturan: Simpan Cadangan ke Berkas (semua data menjadi satu berkas, dikirim lewat WhatsApp atau disimpan di Drive) dan Pulihkan dari Berkas (memuat berkas itu, dengan konfirmasi jumlah nota yang akan diganti). Gunanya: cadangan tanpa akun Google, pindah HP, dan mengirim data ke tim saat melapor masalah bila pengguna bersedia. Versi awalnya sudah dicoba di PeKa Uji Bazar (cabang lokal uji-bazar, Desember 2026), dengan nama Muat Data dari Berkas dan Bagikan Data. Yang perlu diputuskan:
+  - Privasi: berkas berisi semua catatan usaha. Perlu peringatan sebelum dibagikan, dan mungkin pilihan mengunci berkas dengan PIN.
+  - Siapa yang boleh menyimpan dan memulihkan, kalau sudah ada peran.
+  - Hubungannya dengan sinkron server: memulihkan berkas lama bisa bertabrakan dengan data di server.
 
 ## Bug yang belum bisa dipastikan
 
