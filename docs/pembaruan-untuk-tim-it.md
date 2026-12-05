@@ -15,7 +15,7 @@ Rinciannya di rancangan-sistem-akun.md, bagian Kebutuhan build di server InfiArt
 - APK rilis dirakit dengan -PreactNativeArchitectures=armeabi-v7a,arm64-v8a dan -PpekaAbiSplits.
 - Sebelum merakit, typecheck, lint, dan semua tes otomatis dijalankan.
 - Build rilis dan Dev Client bisa lebih dari 45 menit. Cache Gradle sebaiknya disimpan antar-build.
-- Nama berkas di repo rilis publik wajib tetap, karena pembaruan di dalam aplikasi memilih APK dari namanya. APK universal diunggah paling awal.
+- Nama berkas di repo rilis publik wajib tetap, karena pembaruan di dalam aplikasi memilih APK dari namanya. GitHub mengurutkan berkas rilis menurut nama, dan APK universal harus berada paling awal.
 - Keystore baru disimpan di luar GitHub, dengan cadangan.
 
 ### Kebutuhan API

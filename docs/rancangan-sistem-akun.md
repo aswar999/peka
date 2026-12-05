@@ -193,8 +193,8 @@ Keputusan yang diperbarui, 5 Desember 2026, setelah Rafli menyarankan pindah sek
 - **Sebelum merakit,** build menjalankan typecheck, lint, dan semua tes otomatis, dan berhenti bila salah satunya gagal.
 - **Lama build:** di runner GitHub, rilis dan Dev Client sekaligus bisa lebih dari 45 menit, jadi batasnya 90 menit. Server InfiArtt sebaiknya menyimpan cache Gradle antar-build, beberapa GB.
 - **Nama berkas di repo rilis publik wajib tetap,** karena pembaruan dalam aplikasi memilih APK dari namanya (src/utils/apkSelect.ts):
-  - peka-release-v[versi].apk: APK universal, diunggah paling awal, karena versi PeKa lama memilih APK pertama yang bukan dev-client.
-  - peka-release-v[versi]-arm64-v8a.apk dan peka-release-v[versi]-armeabi-v7a.apk.
+  - peka-release-v[versi].apk: APK universal. GitHub mengurutkan berkas rilis menurut nama, dan versi PeKa lama memilih APK pertama yang bukan dev-client, jadi APK universal harus berada paling awal menurut urutan nama.
+  - peka-v[versi]-arm64-v8a.apk dan peka-v[versi]-armeabi-v7a.apk: awalan peka-v membuatnya selalu sesudah peka-release. Jangan diberi awalan peka-release, karena tanda strip diurutkan sebelum titik dan APK per prosesor akan menjadi yang pertama.
   - peka-dev-client.apk.
 - **Modul native expo-device** dipakai untuk mengenali prosesor HP. Setiap modul native baru membutuhkan Dev Client baru.
 - **Catatan rilis** diambil dari docs/catatan-rilis.md oleh scripts/release-notes.js.

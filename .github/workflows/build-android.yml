@@ -124,9 +124,11 @@ jobs:
           ls -la $OUT
           V=${{ steps.appver.outputs.version }}
           # APK universal memakai nama lama, supaya versi PeKa lama yang memeriksa pembaruan tetap mendapat APK yang cocok.
+          # GitHub mengurutkan berkas rilis menurut nama, dan PeKa lama memilih APK pertama yang bukan dev-client.
+          # APK per prosesor diberi awalan peka-v supaya selalu sesudah peka-release (huruf v sesudah r).
           cp $OUT/app-universal-release.apk ../peka-release-v$V.apk
-          cp $OUT/app-arm64-v8a-release.apk ../peka-release-v$V-arm64-v8a.apk
-          cp $OUT/app-armeabi-v7a-release.apk ../peka-release-v$V-armeabi-v7a.apk
+          cp $OUT/app-arm64-v8a-release.apk ../peka-v$V-arm64-v8a.apk
+          cp $OUT/app-armeabi-v7a-release.apk ../peka-v$V-armeabi-v7a.apk
 
       - name: Compile APK Custom Expo Dev Client (Untuk Live Debugging Pengembang)
         if: ${{ github.event.inputs.build_target != 'release_only' }}
@@ -164,10 +166,10 @@ jobs:
           tag_name: ${{ steps.appver.outputs.tag }}
           name: PeKa — Pembukuan dan Kasir Usaha ${{ steps.appver.outputs.tag }} (Beta)
           body_path: release-notes.md
-          # Urutan penting: PeKa lama memilih APK pertama yang bukan dev-client, jadi APK universal diunggah lebih dulu.
+          # Urutan berkas di rilis menurut nama (lihat langkah rakit APK di atas), bukan urutan unggah.
           files: |
             peka-release-v${{ steps.appver.outputs.version }}.apk
-            peka-release-v${{ steps.appver.outputs.version }}-arm64-v8a.apk
-            peka-release-v${{ steps.appver.outputs.version }}-armeabi-v7a.apk
+            peka-v${{ steps.appver.outputs.version }}-arm64-v8a.apk
+            peka-v${{ steps.appver.outputs.version }}-armeabi-v7a.apk
             peka-dev-client.apk
           prerelease: false
