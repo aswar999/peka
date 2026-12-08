@@ -49,6 +49,7 @@
       "./plugins/withBluetoothEscPosPermissions.js",
       "./plugins/withDevClientSuffix.js",
       "./plugins/withCompressedNativeLibs.js",
+      "./plugins/withDialogButtonCase.js",
       "expo-router",
       [
         "expo-image-picker",
