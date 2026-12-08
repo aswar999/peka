@@ -1,6 +1,6 @@
-# Daftar Uji PeKa 1.5.1
+# Daftar Uji PeKa 1.5.1 dan 1.5.2
 
-Daftar ini untuk mencoba perubahan 1.5.1 di HP sungguhan. Sasarannya kriteria PeKa: mudah dipakai dengan TalkBack dan oleh pengguna low vision, terasa profesional, cocok untuk pemula maupun yang sudah mahir, dan setiap angka bisa dilacak dan dipercaya.
+Daftar ini untuk mencoba perubahan 1.5.1 di HP sungguhan. Versi 1.5.2 tidak mengubah fitur, hanya cara APK dikemas, jadi bagian A sampai G tetap berlaku. Pemeriksaan khusus 1.5.2 ada di bagian H. Sasarannya kriteria PeKa: mudah dipakai dengan TalkBack dan oleh pengguna low vision, terasa profesional, cocok untuk pemula maupun yang sudah mahir, dan setiap angka bisa dilacak dan dipercaya.
 
 Cara memakai daftar ini:
 - Setiap butir berisi langkah, lalu hasil yang seharusnya. Tandai lulus atau gagal, dan catat HP, versi Android, tema, dan ukuran huruf bila gagal.
@@ -81,7 +81,7 @@ Setelah setiap langkah, buka Keuangan dan pastikan Cek rumus modal tidak menunju
 2. Tarik Data Terbaru dari Spreadsheet. Seharusnya ada konfirmasi dengan jumlah nota dan waktu catatan terakhir sebelum data diganti.
 3. Kirim ke Spreadsheet otomatis: catat beberapa penjualan, lalu tinggalkan PeKa. Seharusnya cadangan terkirim sekali, tidak setiap transaksi.
 4. Notifikasi dengan Sembunyikan rupiah dan nama pelanggan menyala. Seharusnya pengingat pesanan hanya menyebut jumlah pesanan.
-5. Cek Pembaruan. Seharusnya memilih APK yang cocok dengan HP, dan ukurannya sekitar 37 MB untuk 1.5.1, atau sekitar 28 MB (APK universal) mulai rilis berikutnya.
+5. Cek Pembaruan. Seharusnya memilih APK yang cocok dengan HP, dan ukurannya sekitar 37 MB untuk 1.5.1, atau sekitar 28 MB (satu APK untuk semua HP) mulai 1.5.2.
 
 ## G. Data contoh
 
@@ -93,3 +93,12 @@ Buka setiap data contoh lewat Pengaturan. Seharusnya:
 5. Salon dan Spa: Facial dengan durasi, tambahan Cuci dan blow, Transport Rias ke Rumah.
 6. Bengkel: jenis oli, harga grosir busi, oli per dus, Jasa Panggilan Motor Mogok.
 7. Di setiap data contoh: satu penjualan yang lupa dicatat, dan belanja bahan harian yang dibayar uang pribadi. Produk Terlaris terisi, dan Cek rumus modal tidak berselisih.
+
+## H. Khusus 1.5.2: APK yang lebih kecil
+
+Mulai 1.5.2 hanya ada satu APK untuk semua HP, sekitar 28 MB, dan pustaka bawaan di dalamnya disimpan terkompres. Fiturnya tidak berubah. Yang perlu dipastikan adalah PeKa tetap terpasang dan berjalan normal.
+
+1. Pasang peka-release-v1.5.2.apk di HP yang belum punya PeKa. Seharusnya terpasang dan PeKa terbuka normal, tidak langsung tertutup.
+2. Coba di HP lama 32-bit bila ada. Seharusnya berkas yang sama bisa dipasang dan dibuka, tanpa perlu APK khusus.
+3. Dari PeKa 1.5.1, tekan Cek Pembaruan. Seharusnya pembaruan ke 1.5.2 berhasil, dan nota, produk, stok, serta pengaturan tetap ada.
+4. Fitur yang memakai bagian bawaan HP tetap jalan: suara antarmuka, cetak struk lewat Bluetooth, serta kamera dan galeri untuk foto produk.
