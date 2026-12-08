@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { A11yText, useAccessibleTheme } from '../../components/A11yPrimitives';
 import { UpdateBanner } from '../../components/UpdateBanner';
 import { useKmhStore } from '../../context/KmhStoreContext';
-import { TAB_BAR_HEIGHT } from '../../theme/themeTokens';
+import { useTabBarMetrics } from '../../components/tabBarMetrics';
 
 const TABS: { name: string; title: string; Icon: LucideIcon }[] = [
   { name: 'index', title: 'Kasir', Icon: ShoppingCart },
@@ -37,10 +37,9 @@ function TabHeader({ title }: { title: string }) {
 }
 
 export default function TabsLayout() {
-  const { palette, scale, fontSemibold } = useAccessibleTheme();
+  const { palette, fontSemibold } = useAccessibleTheme();
   const insets = useSafeAreaInsets();
-  // Tidak lebih kecil dari 15, juga saat mengecil supaya muat.
-  const labelSize = Math.round(15 * Math.min(scale, 1.15));
+  const { height: tabBarHeight, labelFontSize } = useTabBarMetrics();
   return (
     <Tabs
       screenOptions={{
@@ -49,7 +48,7 @@ export default function TabsLayout() {
           backgroundColor: palette.bgSurface,
           borderTopColor: palette.borderStrong,
           borderTopWidth: 1,
-          height: TAB_BAR_HEIGHT + insets.bottom,
+          height: tabBarHeight + insets.bottom,
           paddingBottom: insets.bottom + 6,
           paddingTop: 6,
         },
@@ -58,7 +57,7 @@ export default function TabsLayout() {
         tabBarActiveTintColor: palette.primary,
         tabBarInactiveTintColor: palette.textSecondary,
         tabBarActiveBackgroundColor: palette.bgAccentSoft,
-        tabBarLabelStyle: { fontFamily: fontSemibold, fontSize: labelSize },
+        tabBarLabelStyle: { fontFamily: fontSemibold, fontSize: labelFontSize },
         // Tanpa jarak samping supaya label terpanjang (Pengaturan) muat di HP sempit
         tabBarItemStyle: { paddingHorizontal: 0 },
         sceneStyle: { backgroundColor: palette.bgPage },
@@ -70,13 +69,13 @@ export default function TabsLayout() {
           name={name}
           options={{
             title,
-            // Di HP sempit label terpanjang mengecil sedikit, tidak terpotong
+            // Ukuran sama untuk semua label; mengecil sedikit hanya bila perkiraan lebar meleset
             tabBarLabel: ({ color }) => (
               <Text
                 numberOfLines={1}
                 adjustsFontSizeToFit
-                minimumFontScale={15 / labelSize}
-                style={{ color, fontFamily: fontSemibold, fontSize: labelSize }}
+                minimumFontScale={0.85}
+                style={{ color, fontFamily: fontSemibold, fontSize: labelFontSize }}
               >
                 {title}
               </Text>

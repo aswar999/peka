@@ -19,7 +19,8 @@ import { NoticeHost } from '../components/NoticeHost';
 import { KmhStoreProvider, useKmhStore } from '../context/KmhStoreContext';
 import { announceShort, registerLiveBannerListener } from '../services/a11yFeedback';
 import { installGlobalErrorHandler, setCurrentScreen } from '../services/errorLog';
-import { FONT, TAB_BAR_HEIGHT } from '../theme/themeTokens';
+import { FONT } from '../theme/themeTokens';
+import { useTabBarMetrics } from '../components/tabBarMetrics';
 import { ActionsProvider } from '../components/actions';
 import { ReminderSync } from '../components/ReminderSync';
 
@@ -32,6 +33,7 @@ function RootStack() {
   const { ready, preparingData, needsSetup, a11y } = useKmhStore();
   const { palette } = useAccessibleTheme();
   const insets = useSafeAreaInsets();
+  const { height: tabBarHeight } = useTabBarMetrics();
   const pathname = usePathname();
   const [webLive, setWebLive] = useState('');
 
@@ -105,7 +107,7 @@ function RootStack() {
         </Stack.Protected>
       </Stack>
       <ReminderSync />
-      <NoticeHost bottomOffset={(onTabs ? TAB_BAR_HEIGHT : 0) + insets.bottom} />
+      <NoticeHost bottomOffset={(onTabs ? tabBarHeight : 0) + insets.bottom} />
     </View>
   );
 }
@@ -136,7 +138,7 @@ export default function RootLayout() {
 }
 
 const styles = StyleSheet.create({
-  backButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center', marginLeft: -8, marginRight: 8 },
+  backButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center', marginRight: 8 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   srOnly: { position: 'absolute', width: 1, height: 1, opacity: 0, overflow: 'hidden' },
 });

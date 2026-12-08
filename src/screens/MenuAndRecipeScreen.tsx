@@ -7,7 +7,7 @@ import {
   A11yField,
   A11yForm,
   A11yText,
-  useAccessibleTheme, A11yGroup } from '../components/A11yPrimitives';
+  useAccessibleTheme, A11yGroup, useStackedLayout } from '../components/A11yPrimitives';
 import { describeComposition, MenuItemEditor } from '../components/MenuItemEditor';
 import { CatalogMenuItem, RecipeSop } from '../types/models';
 import { formatRp, formatRpLisan, resolveMenuItemHppAndRecommendation } from '../utils/formatters';
@@ -42,6 +42,7 @@ export const MenuAndRecipeScreen: React.FC = () => {
   const overhead = useMemo(() => (state.overheadSettings?.reviewedAt ? computeOverhead(state) : null), [state]);
   const losingCount = overhead ? overhead.items.filter((x) => x.netProfit !== null && x.netProfit < 0).length : 0;
   const { palette, scale } = useAccessibleTheme();
+  const stacked = useStackedLayout();
   const isReadOnlyViewer = sheetsConfig.drivePermissionRole === 'reader';
 
   const [searchText, setSearchText] = useState('');
@@ -247,8 +248,8 @@ export const MenuAndRecipeScreen: React.FC = () => {
                 },
               ]}
             ><A11yGroup>
-              <View style={styles.rowBetween}>
-                <A11yText variant="subheading" style={{ flex: 1, marginRight: 8 }}>
+              <View style={stacked ? null : styles.rowBetween}>
+                <A11yText variant="subheading" style={stacked ? undefined : { flex: 1, marginRight: 8 }}>
                   {item.name}
                 </A11yText>
                 <A11yText variant="subheading">{formatRp(item.sellingPrice)}</A11yText>
