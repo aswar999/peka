@@ -81,7 +81,7 @@ Setelah setiap langkah, buka Keuangan dan pastikan Cek rumus modal tidak menunju
 2. Tarik Data Terbaru dari Spreadsheet. Seharusnya ada konfirmasi dengan jumlah nota dan waktu catatan terakhir sebelum data diganti.
 3. Kirim ke Spreadsheet otomatis: catat beberapa penjualan, lalu tinggalkan PeKa. Seharusnya cadangan terkirim sekali, tidak setiap transaksi.
 4. Notifikasi dengan Sembunyikan rupiah dan nama pelanggan menyala. Seharusnya pengingat pesanan hanya menyebut jumlah pesanan.
-5. Cek Pembaruan. Seharusnya memilih APK yang cocok dengan HP, dan ukurannya sekitar 30 MB.
+5. Cek Pembaruan. Seharusnya memilih APK yang cocok dengan HP, dan ukurannya sekitar 37 MB untuk 1.5.1, atau sekitar 28 MB (APK universal) mulai rilis berikutnya.
 
 ## G. Data contoh
 

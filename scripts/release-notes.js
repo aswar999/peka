@@ -23,8 +23,7 @@ if (start >= 0) {
 
 const download = [
   '---',
-  `- Untuk pemilik usaha dan kasir: tekan Cek Pembaruan di dalam aplikasi, yang otomatis memilih APK yang cocok dengan HP. Untuk unduh manual, pilih peka-release-v${ver}.apk, yang bisa dipasang di semua HP.`,
-  `- APK lebih kecil, sekitar 30 sampai 40 MB: peka-v${ver}-arm64-v8a.apk untuk kebanyakan HP, atau peka-v${ver}-armeabi-v7a.apk untuk HP 32-bit.`,
+  `- Untuk pemilik usaha dan kasir: tekan Cek Pembaruan di dalam aplikasi. Untuk unduh manual atau membagikan ke teman, pilih peka-release-v${ver}.apk, yang bisa dipasang di semua HP.`,
   '- Untuk pengembang: peka-dev-client.apk dipakai bersama npx expo start --dev-client.',
 ].join('\n');
 

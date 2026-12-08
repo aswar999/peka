@@ -1,7 +1,7 @@
 /**
- * Memilih APK pembaruan yang cocok dengan prosesor HP. Rilis berisi APK per jenis prosesor
- * (mis. peka-release-v1.5.1-arm64-v8a.apk, sekitar 30 MB) dan satu APK universal
- * (peka-release-v1.5.1.apk). Bila jenis prosesor tidak diketahui atau tidak ada APK-nya,
+ * Memilih APK pembaruan yang cocok dengan prosesor HP. Rilis 1.5.1 berisi APK per jenis prosesor
+ * (mis. peka-v1.5.1-arm64-v8a.apk) dan satu APK universal (peka-release-v1.5.1.apk); sesudahnya
+ * rilis hanya berisi APK universal. Bila jenis prosesor tidak diketahui atau tidak ada APK-nya,
  * dipakai APK universal yang cocok untuk semua HP.
  */
 export interface ReleaseAsset {

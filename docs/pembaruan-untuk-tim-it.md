@@ -2,6 +2,24 @@
 
 Ringkasan perubahan sejak dokumen pengantar, kebutuhan API, dan rancangan sistem akun dikirim pada 4 Desember 2026. Rinciannya ada di kedua dokumen itu, versi terbaru.
 
+## 8 Desember 2026
+
+### Ukuran APK
+- APK universal 1.5.1 berukuran 90 MB karena ikut membawa pustaka untuk prosesor Intel (x86 dan x86_64) dari modul siap pakai. Sebagian tidak bisa dibuang lewat packagingOptions karena aturan pickFirst React Native.
+- Perbaikannya, untuk rilis berikutnya:
+  - Pustaka native disimpan terkompres di APK (expo.useLegacyPackaging=true, diatur plugins/withCompressedNativeLibs.js).
+  - Rilis hanya berisi satu APK universal, dirakit dengan -PreactNativeArchitectures=armeabi-v7a,arm64-v8a tanpa pemecahan per prosesor. APK per prosesor tidak lagi dibuat, karena selisihnya hanya sekitar 7 MB.
+- Hasil uji: APK universal 27,8 MB, dari sebelumnya 90 MB. Nama berkasnya tetap peka-release-v[versi].apk.
+- Server build InfiArtt cukup merakit satu APK rilis dan satu Dev Client. Rinciannya di .github/workflows/build-android.yml.
+- Catatan: versi dokumen yang terkirim 8 Desember sore masih menyebut APK per prosesor. Yang berlaku adalah versi ini.
+
+### Usulan untuk 1.5.2: Play Store
+- Bersama pindah identitas ke InfiArtt, kami mengusulkan PeKa juga terbit di Play Store dalam bentuk App Bundle (AAB). Play Store mengirim bagian yang cocok untuk tiap HP, jadi unduhan kecil tanpa pengguna memilih berkas.
+- Yang perlu diputuskan: akun Play Console milik siapa, kunci unggah (upload key) dan Play App Signing, serta apakah APK di repo rilis publik tetap disediakan untuk yang tidak memakai Play Store.
+
+### Usulan yang menyangkut sinkron
+- Cadangan lewat berkas (Simpan Cadangan ke Berkas dan Pulihkan dari Berkas) sedang diusulkan, lihat rencana-kerja.md. Perlu dibahas bersama sinkron server: apa yang terjadi bila berkas lama dipulihkan sementara data di server lebih baru.
+
 ## 5 Desember 2026
 
 ### Jadwal pindah ke InfiArtt
