@@ -20,6 +20,20 @@ Ringkasan perubahan sejak dokumen pengantar, kebutuhan API, dan rancangan sistem
 - Bersama pindah identitas ke InfiArtt, kami mengusulkan PeKa juga terbit di Play Store dalam bentuk App Bundle (AAB). Play Store mengirim bagian yang cocok untuk tiap HP, jadi unduhan kecil tanpa pengguna memilih berkas.
 - Yang perlu diputuskan: akun Play Console milik siapa, kunci unggah (upload key) dan Play App Signing, serta apakah APK di repo rilis publik tetap disediakan untuk yang tidak memakai Play Store.
 
+### Pembagian kerja server dan HP: jalan tengah
+- Dari diskusi singkat, tim InfiArtt ingin semua "otak" PeKa berjalan di server dan HP hanya menjadi "badan". Kami setuju server menjadi sumber kebenaran, dengan satu batas: HP tetap bisa mencatat penjualan, uang masuk dan keluar, serta mutasi stok tanpa internet, lalu mengirimnya saat tersambung lagi.
+- Server memegang akun, peran dan hak akses, laporan gabungan, dan data antar-HP. Rinciannya di rancangan-sistem-akun.md, bagian Keputusan yang sudah diambil.
+- Alasan HP tetap bisa mencatat sendiri:
+  1. Kasir dipakai di bazar, pasar, dan stan acara yang sinyalnya sering hilang. Kalau setiap penjualan harus ke server dulu, kasir berhenti total saat sinyal putus.
+  2. Mode tanpa akun di satu HP tetap ada (keputusan 4 Desember), dan mode ini tidak punya server.
+  3. Setiap ketukan tidak boleh menunggu jawaban server. Bagi pengguna TalkBack, jeda sesudah mengetuk terasa seperti aplikasi tidak merespons.
+- Mohon tanggapan bila ada bagian yang menurut tim harus tetap online, misalnya mengubah peran atau menutup shift.
+
+### Pencadangan Otomatis Android
+- Saat uji 1.5.2 kami menemukan bahwa data PeKa ikut tercadang ke Google Drive pengguna dan pulih sendiri saat pasang ulang. Untuk sekarang dibiarkan menyala, karena menjadi jaring pengaman bagi pengguna tanpa akun.
+- Akibatnya bagi server: HP bisa mengirim catatan lama yang sudah pernah dikirim. Server perlu menerima kiriman ulang dengan id yang sama tanpa membuat catatan baru (idempoten). Sudah ditambahkan di kebutuhan-api.md, bagian Aturan bentrok.
+- Usulan: pencadangan Android untuk pengguna berakun dimatikan saat sinkron server berjalan, bersama pindah ke identitas aplikasi InfiArtt.
+
 ### Usulan yang menyangkut sinkron
 - Cadangan lewat berkas (Simpan Cadangan ke Berkas dan Pulihkan dari Berkas) sedang diusulkan, lihat rencana-kerja.md. Perlu dibahas bersama sinkron server: apa yang terjadi bila berkas lama dipulihkan sementara data di server lebih baru.
 

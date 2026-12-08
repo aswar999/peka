@@ -192,6 +192,7 @@ GET /businesses/{id}/sync/pull?since={server_seq}&limit=500
 - Catatan uang dan barang, yaitu sales, cashLedger, stockMutations, shifts, payables, dan fixedAssets:
   - tidak boleh dihapus lewat sinkron;
   - catatan baru selalu diterima kalau pengirimnya berhak;
+  - catatan dengan id yang sudah ada di server tidak dianggap catatan baru. Mengirim ulang catatan yang sama harus aman (idempoten), karena HP bisa mengirim ulang setelah sinyal putus atau setelah datanya dipulihkan oleh Pencadangan Otomatis Android;
   - catatan lama hanya boleh diubah pada kolom tertentu: pembatalan struk, yaitu voidedAt, voidedBy, dan alasan; penutupan shift; pelunasan utang dan piutang; dan pelunasan nota dari uang muka lama (lihat di bawah). Perubahan kolom lain ditolak dengan kode CONFLICT.
   - Pelunasan nota dari uang muka lama: nota (sales) bertambah amountPaid dan installments serta berkurang remainingDebt, tanpa catatan uang masuk baru, dan meta bagian openingDeposits bertambah usedAmount sebesar yang sama. Keduanya dikirim bersama dan diperlakukan sebagai satu pelunasan.
 
