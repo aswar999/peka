@@ -1,5 +1,12 @@
 # Catatan Rilis PeKa
 
+## Versi 1.5.2
+
+Pembaruan kecil: unduhan PeKa jauh lebih ringan.
+
+- Berkas PeKa kini sekitar 28 MB, sebelumnya 90 MB. Cukup satu berkas untuk semua HP, jadi tidak perlu memilih jenis prosesor saat membagikan PeKa ke teman.
+- Tidak ada perubahan fitur atau data. Pembaruan lewat Cek Pembaruan seperti biasa.
+
 ## Versi 1.5.1
 
 Masukan dari pengguna: diskon per produk, istilah Produk, dan kolom yang tidak lagi tertutup keyboard.

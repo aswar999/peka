@@ -4,16 +4,19 @@ Ringkasan perubahan sejak dokumen pengantar, kebutuhan API, dan rancangan sistem
 
 ## 8 Desember 2026
 
+### Jadwal versi bergeser
+- PeKa 1.5.2 terbit sekarang dari repo lama, dengan identitas lama, hanya untuk APK yang lebih kecil.
+- Pindah ke InfiArtt, bersama keystore dan identitas aplikasi baru, bergeser ke 1.5.3. Bagian 5 Desember di bawah yang menyebut 1.5.2 untuk InfiArtt kini berlaku untuk 1.5.3.
+
 ### Ukuran APK
 - APK universal 1.5.1 berukuran 90 MB karena ikut membawa pustaka untuk prosesor Intel (x86 dan x86_64) dari modul siap pakai. Sebagian tidak bisa dibuang lewat packagingOptions karena aturan pickFirst React Native.
-- Perbaikannya, untuk rilis berikutnya:
+- Perbaikannya, mulai 1.5.2:
   - Pustaka native disimpan terkompres di APK (expo.useLegacyPackaging=true, diatur plugins/withCompressedNativeLibs.js).
   - Rilis hanya berisi satu APK universal, dirakit dengan -PreactNativeArchitectures=armeabi-v7a,arm64-v8a tanpa pemecahan per prosesor. APK per prosesor tidak lagi dibuat, karena selisihnya hanya sekitar 7 MB.
 - Hasil uji: APK universal 27,8 MB, dari sebelumnya 90 MB. Nama berkasnya tetap peka-release-v[versi].apk.
 - Server build InfiArtt cukup merakit satu APK rilis dan satu Dev Client. Rinciannya di .github/workflows/build-android.yml.
-- Catatan: versi dokumen yang terkirim 8 Desember sore masih menyebut APK per prosesor. Yang berlaku adalah versi ini.
 
-### Usulan untuk 1.5.2: Play Store
+### Usulan untuk 1.5.3: Play Store
 - Bersama pindah identitas ke InfiArtt, kami mengusulkan PeKa juga terbit di Play Store dalam bentuk App Bundle (AAB). Play Store mengirim bagian yang cocok untuk tiap HP, jadi unduhan kecil tanpa pengguna memilih berkas.
 - Yang perlu diputuskan: akun Play Console milik siapa, kunci unggah (upload key) dan Play App Signing, serta apakah APK di repo rilis publik tetap disediakan untuk yang tidak memakai Play Store.
 
@@ -24,13 +27,13 @@ Ringkasan perubahan sejak dokumen pengantar, kebutuhan API, dan rancangan sistem
 
 ### Jadwal pindah ke InfiArtt
 - PeKa 1.5.1 terbit lebih dulu dari repo lama, dengan identitas aplikasi lama, sebagai pembaruan biasa.
-- Pindah ke InfiArtt, bersama keystore dan identitas aplikasi baru, dijadwalkan untuk 1.5.2.
+- Pindah ke InfiArtt, bersama keystore dan identitas aplikasi baru, dijadwalkan untuk 1.5.2 (sejak 8 Desember bergeser ke 1.5.3).
 - Usulan identitas baru: com.infiartt.peka, mengikuti pola infiApp. Mohon dikonfirmasi.
 
 ### Kebutuhan build
 Rinciannya di rancangan-sistem-akun.md, bagian Kebutuhan build di server InfiArtt.
-- Satu kali build menghasilkan empat APK: universal, arm64-v8a, armeabi-v7a, dan Dev Client.
-- APK rilis dirakit dengan -PreactNativeArchitectures=armeabi-v7a,arm64-v8a dan -PpekaAbiSplits.
+- Satu kali build menghasilkan empat APK: universal, arm64-v8a, armeabi-v7a, dan Dev Client (sejak 1.5.2 tinggal dua: universal dan Dev Client).
+- APK rilis dirakit dengan -PreactNativeArchitectures=armeabi-v7a,arm64-v8a dan -PpekaAbiSplits (sejak 1.5.2 tanpa -PpekaAbiSplits).
 - Sebelum merakit, typecheck, lint, dan semua tes otomatis dijalankan.
 - Build rilis dan Dev Client bisa lebih dari 45 menit. Cache Gradle sebaiknya disimpan antar-build.
 - Nama berkas di repo rilis publik wajib tetap, karena pembaruan di dalam aplikasi memilih APK dari namanya. GitHub mengurutkan berkas rilis menurut nama, dan APK universal harus berada paling awal.

@@ -173,8 +173,8 @@ Keputusan 5 Desember 2026, setelah membandingkan dengan cara infiApp:
 Keputusan yang diperbarui, 5 Desember 2026, setelah Rafli menyarankan pindah sekarang supaya kode tidak dipakai orang lain:
 - **Repo pindah ke InfiArtt sekarang, tidak menunggu sistem akun.** Aswar sudah menyalakan 2FA. Setelah pindah, repo kode dijadikan privat dan memakai server build InfiArtt. Waktunya menunggu Rafli menyiapkan server.
 - **APK rilis diletakkan di repo terpisah yang publik,** khusus untuk berkas rilis. Dengan begitu, pembaruan dalam aplikasi tetap bisa mengambil APK tanpa masuk akun walau repo kodenya privat.
-- **Mulai 1.5.2, PeKa memakai keystore baru dan identitas aplikasi baru,** (semula 1.5.1; diputuskan 5 Desember 2026 bahwa 1.5.1 terbit dulu dengan identitas lama) supaya nama KMH tidak lagi menjadi identitas aplikasi. Usulan identitas mengikuti pola infiApp (com.infiartt.app): com.infiartt.peka, slug peka, dan scheme peka. Nama pastinya dikonfirmasi ke Rafli.
-- **Akibatnya, 1.5.2 adalah aplikasi baru di mata Android.** APK ini terpasang di samping PeKa lama, tanpa menghapusnya, jadi data lama tetap aman di aplikasi lama. Pembaruan dalam aplikasi PeKa lama tidak akan menawarkan 1.5.1. Aswar sendiri yang membagikan APK baru kepada pengguna.
+- **Mulai 1.5.3, PeKa memakai keystore baru dan identitas aplikasi baru,** (semula 1.5.1, lalu 1.5.2; 1.5.1 dan 1.5.2 terbit dulu dengan identitas lama, diputuskan 5 dan 8 Desember 2026) supaya nama KMH tidak lagi menjadi identitas aplikasi. Usulan identitas mengikuti pola infiApp (com.infiartt.app): com.infiartt.peka, slug peka, dan scheme peka. Nama pastinya dikonfirmasi ke Rafli.
+- **Akibatnya, 1.5.3 adalah aplikasi baru di mata Android.** APK ini terpasang di samping PeKa lama, tanpa menghapusnya, jadi data lama tetap aman di aplikasi lama. Pembaruan dalam aplikasi PeKa lama tidak akan menawarkan 1.5.3. Aswar sendiri yang membagikan APK baru kepada pengguna.
 - **Yang ikut berubah:**
   - Dev Client memakai identitas baru dengan akhiran .dev, jadi Dev Client baru harus dipasang di HP.
   - Alamat kembali untuk masuk Google di Kirim ke Spreadsheet ikut berganti, karena memakai scheme. Pengguna yang memakai ID klien Google sendiri perlu memperbarui pengaturan klien mereka.
@@ -182,21 +182,18 @@ Keputusan yang diperbarui, 5 Desember 2026, setelah Rafli menyarankan pindah sek
   - Rahasia GitHub untuk keystore dibuat baru di InfiArtt. Keystore baru dan kata sandinya disimpan juga di dua tempat aman di luar GitHub, karena rahasia GitHub tidak bisa diunduh kembali.
 - **Memindahkan data dari PeKa lama ke PeKa baru** lewat cadangan Google Sheets: Kirim di aplikasi lama, lalu Tarik di aplikasi baru. Perbaikan keamanan cadangan (temuan A di ringkasan uji) perlu selesai sebelum pengguna memindahkan datanya. Nanti bisa ditambah pilihan ekspor dan impor berkas, supaya pengguna yang tidak memakai Google Sheets juga bisa pindah.
 
-### Kebutuhan build di server InfiArtt (per 1.5.1)
+### Kebutuhan build di server InfiArtt (per 1.5.2)
 
-- **Satu kali build menghasilkan empat APK:**
-  - APK universal, untuk semua HP.
-  - APK untuk prosesor arm64-v8a.
-  - APK untuk prosesor armeabi-v7a.
+- **Satu kali build menghasilkan dua APK:**
+  - APK universal untuk semua HP ARM, sekitar 28 MB.
   - Dev Client.
-- **APK rilis dirakit dengan** `./gradlew assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a -PpekaAbiSplits`. Pemecahan per prosesor diatur plugins/withAbiSplits.js dan hanya aktif dengan -PpekaAbiSplits. Dev Client tetap satu APK dan masih membawa x86 untuk emulator.
+- **APK rilis dirakit dengan** `./gradlew assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a`. Pustaka native disimpan terkompres (plugins/withCompressedNativeLibs.js). Sampai 1.5.1 ada juga APK per prosesor; sejak 1.5.2 tidak lagi. Dev Client tetap membawa x86 untuk emulator.
 - **Sebelum merakit,** build menjalankan typecheck, lint, dan semua tes otomatis, dan berhenti bila salah satunya gagal.
 - **Lama build:** di runner GitHub, rilis dan Dev Client sekaligus bisa lebih dari 45 menit, jadi batasnya 90 menit. Server InfiArtt sebaiknya menyimpan cache Gradle antar-build, beberapa GB.
 - **Nama berkas di repo rilis publik wajib tetap,** karena pembaruan dalam aplikasi memilih APK dari namanya (src/utils/apkSelect.ts):
-  - peka-release-v[versi].apk: APK universal. GitHub mengurutkan berkas rilis menurut nama, dan versi PeKa lama memilih APK pertama yang bukan dev-client, jadi APK universal harus berada paling awal menurut urutan nama.
-  - peka-v[versi]-arm64-v8a.apk dan peka-v[versi]-armeabi-v7a.apk: awalan peka-v membuatnya selalu sesudah peka-release. Jangan diberi awalan peka-release, karena tanda strip diurutkan sebelum titik dan APK per prosesor akan menjadi yang pertama.
+  - peka-release-v[versi].apk: APK universal. Versi PeKa lama memilih APK pertama yang bukan dev-client, jadi bila nanti ada APK lain, APK universal harus tetap paling awal menurut urutan nama.
   - peka-dev-client.apk.
-- **Modul native expo-device** dipakai untuk mengenali prosesor HP. Setiap modul native baru membutuhkan Dev Client baru.
+- **Modul native expo-device** dipakai untuk mengenali prosesor HP, untuk berjaga-jaga bila APK per prosesor dipakai lagi. Setiap modul native baru membutuhkan Dev Client baru.
 - **Catatan rilis** diambil dari docs/catatan-rilis.md oleh scripts/release-notes.js.
 - **Repo kode lama masih publik.** Folder uji dengan kunci jawaban sempat terkirim ke salah satu commit lama, lalu dikeluarkan dari cabang. Commit itu baru benar-benar tertutup setelah repo dijadikan privat, jadi repo sebaiknya tidak dibiarkan publik terlalu lama setelah pindah.
 
