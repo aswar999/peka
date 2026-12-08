@@ -35,7 +35,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FONT, getScaleMultiplier, getThemePalette, ThemePalette } from '../theme/themeTokens';
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react-native';
-import { NoticeMessage, redeliverNotice, registerNoticeListener } from '../services/a11yFeedback';
+import { announceShort, NoticeMessage, redeliverNotice, registerNoticeListener } from '../services/a11yFeedback';
 
 export function useAccessibleTheme(): {
   palette: ThemePalette;
@@ -622,7 +622,13 @@ export const A11ySwitchRow: React.FC<{
       accessibilityLabel={label}
       accessibilityHint={description}
       accessibilityState={{ checked: value }}
-      onPress={() => onValueChange(!value)}
+      onPress={() => {
+        const next = !value;
+        onValueChange(next);
+        // Di versi rilis TalkBack tidak menyebut keadaan baru sakelar ini, jadi diumumkan dengan kata.
+        // (Di Dev Client TalkBack kadang menambah "off, on"; belum terlihat di versi rilis.)
+        announceShort(next ? 'Aktif' : 'Mati');
+      }}
       style={[
         rowStyles.row,
         stacked ? { flexDirection: 'column', alignItems: 'flex-start' } : null,

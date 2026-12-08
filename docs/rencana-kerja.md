@@ -160,7 +160,9 @@ Bug yang dilaporkan pengguna atau penguji, tetapi penyebab atau hasil perbaikann
 - **Kolom wajib berubah di atas posisi fokus TalkBack,** jadi perubahannya tidak terdengar (D10, Pak Darto 6).
 - **Pesan di dalam lembar.** Mulai 1.5.1 kotak pesan juga tampil di dalam setiap lembar yang terbuka. Perlu dilihat di HP apakah kotaknya menutupi tombol di bagian bawah lembar. Lembar yang tidak memakai A11ySheetBackdrop belum ikut, jadi perlu diperiksa satu per satu.
 - **Tombol kembali baru berlabel "Kembali"** menggantikan tombol bawaan Android yang dibacakan "Navigate up". Perlu dicek letak, ukuran, dan warnanya di semua tema.
-- **Tombol di kotak konfirmasi tertulis huruf besar semua,** misalnya "TIDAK JADI" dan "YA, BATALKAN NOTA". Ini gaya bawaan Android. Perlu dicek di HP apakah bisa diubah lewat tema aplikasi.
+- **Tombol di kotak konfirmasi tertulis huruf besar semua,** misalnya "TIDAK JADI" dan "YA, BATALKAN NOTA". Ini gaya bawaan Android. Perlu dicek di HP apakah bisa diubah lewat tema aplikasi. Diperbaiki 9 Desember 2026 lewat plugins/withDialogButtonCase.js; dicek di rilis 1.5.3 karena perlu dirakit ulang.
+- **Sakelar dibacakan "off, on" sesudah diketuk dua kali,** sehingga terkesan diketuk dua kali. Ditemukan Aswar dengan TalkBack di Dev Client, 9 Desember 2026. Di versi rilis 1.5.2 TalkBack tidak menyebut keadaan sakelar sama sekali, hanya pengumuman PeKa. Mulai 1.5.3 setiap sakelar mengumumkan "Aktif" atau "Mati". Perlu dicek di rilis 1.5.3 apakah "off, on" juga muncul di sana, dan dibandingkan dengan sakelar Suara pemberitahuan di infiApp (Akun, Aksesibilitas).
+- **Pindah tab terasa agak lambat** di Dev Client, 9 Desember 2026. Perlu dibandingkan dengan versi rilis.
 
 - **Tab bawah tidak terlihat di Kasir,** dan baru muncul saat membayar. Dilaporkan teman awas Aswar, 5 Desember 2026.
   - Dugaan: bilah tab tertutup tombol navigasi HP, dan baru terlihat saat terdorong ke atas oleh keyboard.
