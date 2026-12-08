@@ -175,6 +175,8 @@ export const MenuAndRecipeScreen: React.FC = () => {
         {filteredMenu.map((item) => {
           const recipe = state.recipes.find((r) => r.id === item.recipeId);
           const composition = describeComposition(recipe, state.materials);
+          // Untuk pembaca layar: satuan dibacakan lengkap ("40 mililiter").
+          const compositionSpoken = describeComposition(recipe, state.materials, { spoken: true });
           const info = resolveMenuItemHppAndRecommendation(item, state.recipes, state.materials);
           const produced = isProducedGood(item);
           const shelf = produced ? shelfStatus(state.stockMutations, { kind: 'item', id: item.id, shelfLifeDays: item.shelfLifeDays }) : null;
@@ -218,7 +220,11 @@ export const MenuAndRecipeScreen: React.FC = () => {
           const spoken = [
             `${item.name}, ${formatRpLisan(item.sellingPrice)} per ${item.unitLabel}`,
             rugi ? `Rugi ${formatRpLisan(rugi)} per ${item.unitLabel} setelah biaya lain${estimate}` : '',
-            produced ? detailLine : composition ? `Komposisi: ${composition}` : detailLine,
+            produced
+              ? detailLine.replace(composition, compositionSpoken)
+              : composition
+                ? `Komposisi: ${compositionSpoken}`
+                : detailLine,
             item.active ? '' : 'Tidak tampil di kasir',
           ]
             .filter(Boolean)

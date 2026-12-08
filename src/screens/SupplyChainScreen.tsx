@@ -371,7 +371,7 @@ export const SupplyChainScreen: React.FC = () => {
         value={Boolean(state.blockSaleWhenOut)}
         onValueChange={(on) => {
           setBlockSaleWhenOut(on);
-          notify(on ? 'Penjualan ditolak bila bahan tercatat habis' : 'Penjualan tetap dicatat walau bahan tercatat habis', 'success');
+          notify(on ? 'Aktif. Penjualan ditolak bila bahan tercatat habis' : 'Mati. Penjualan tetap dicatat walau bahan tercatat habis', 'success');
         }}
       />
 

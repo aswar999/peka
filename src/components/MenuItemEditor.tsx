@@ -64,12 +64,17 @@ const KIND_OPTIONS: { id: CatalogItemKind; label: string; hint: string; unit: st
 const UNIT_PRESETS = ['gram', 'ml', 'pcs'];
 
 /** Teks komposisi ringkas: "40 ml Espresso, 120 ml Susu" */
-export function describeComposition(recipe: RecipeSop | undefined, materials: RawMaterial[]): string {
+/** Komposisi resep. spoken: satuan ditulis lengkap untuk pembaca layar ("40 mililiter", bukan "40 ml"). */
+export function describeComposition(
+  recipe: RecipeSop | undefined,
+  materials: RawMaterial[],
+  opts: { spoken?: boolean } = {}
+): string {
   if (!recipe || recipe.ingredients.length === 0) return '';
   return recipe.ingredients
     .map((ing) => {
       const mat = materials.find((m) => m.id === ing.rawMaterialId);
-      return `${mat ? formatQty(mat, ing.amount) : `${formatAngka(ing.amount)} ${ing.recipeUnit}`} ${mat?.name || ing.rawMaterialName}`;
+      return `${mat ? formatQty(mat, ing.amount, opts) : `${formatAngka(ing.amount)} ${ing.recipeUnit}`} ${mat?.name || ing.rawMaterialName}`;
     })
     .join(', ');
 }
