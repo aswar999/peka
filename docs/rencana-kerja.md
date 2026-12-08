@@ -77,7 +77,7 @@ Disepakati 5 Desember 2026. Satu mekanisme untuk ukuran, tambahan berharga, dura
 - Stok, modal, dan bagi hasil mengikuti pilihan. Pilihan yang dibeli disimpan di nota, supaya nota lama tetap benar bila menu diubah. Laporan bisa merinci pilihan yang terjual.
 - Pilihan tidak boleh mematikan fitur lain (kemasan, diskon, harga karyawan), berbeda dengan majoo.
 - Produk lama yang dibuat terpisah (Pijat 60 Menit dan Pijat 90 Menit) tetap jalan; menggabungkannya boleh, tidak dipaksa.
-- **Usulan dari bazar KMH, sesudah 7 Desember 2026: Selalu tanyakan ke pelanggan.** Sakelar per kelompok pilihan di Ubah Produk, misalnya gula di Americano. Bila menyala, mengetuk produk di Kasir langsung membuka jendela pilihan, supaya pilihan tidak terlewat dan stok gula serta Pilihan yang Terjual tetap benar. Bawaannya mati, jadi produk lain tetap satu ketukan.
+- **Usulan dari persiapan bazar KMH, Desember 2026: Selalu tanyakan ke pelanggan.** Sakelar per kelompok pilihan di Ubah Produk, misalnya gula di Americano. Bila menyala, mengetuk produk di Kasir langsung membuka jendela pilihan, supaya pilihan tidak terlewat dan stok gula serta Pilihan yang Terjual tetap benar. Bawaannya mati, jadi produk lain tetap satu ketukan.
   - Yang perlu diuji: penggabungan baris dengan pilihan yang sama, fokus TalkBack saat jendela terbuka dan kembali ke produk sesudah ditutup, dan kecepatan kasir saat antrean panjang.
   - Isian baru masuk ke data katalog yang sudah ada, jadi bentuk sinkron tidak berubah. Perkiraan setengah hari termasuk tes otomatis.
 
@@ -141,7 +141,7 @@ PeKa masih beta karena tampilan dan cara pakainya belum dirancang menyeluruh. Fi
   - Apakah bulan yang sudah lewat dikunci, dan siapa yang boleh membukanya.
   - Siapa yang boleh membatalkan nota dari periode yang sudah ditutup. Arah yang sudah ada: kasir hanya shift sendiri yang masih buka, selebihnya pengelola.
   - Cara mencatatnya: nota tetap dihitung di bulan asalnya, dan pembatalan dicatat sebagai pengurang penjualan di tanggal pembatalan.
-- **Usulan: cadangan lewat berkas, dibahas bersama sistem akun.** Dua tombol di Pengaturan: Simpan Cadangan ke Berkas (semua data menjadi satu berkas, dikirim lewat WhatsApp atau disimpan di Drive) dan Pulihkan dari Berkas (memuat berkas itu, dengan konfirmasi jumlah nota yang akan diganti). Gunanya: cadangan tanpa akun Google, pindah HP, dan mengirim data ke tim saat melapor masalah bila pengguna bersedia. Versi awalnya sudah dicoba di PeKa Uji Bazar (cabang lokal uji-bazar, Desember 2026), dengan nama Muat Data dari Berkas dan Bagikan Data. Yang perlu diputuskan:
+- **Usulan: cadangan lewat berkas, dibahas bersama sistem akun.** Dua tombol di Pengaturan: Simpan Cadangan ke Berkas (semua data menjadi satu berkas, dikirim lewat WhatsApp atau disimpan di Drive) dan Pulihkan dari Berkas (memuat berkas itu, dengan konfirmasi jumlah nota yang akan diganti). Gunanya: cadangan tanpa akun Google, pindah HP, dan mengirim data ke tim saat melapor masalah bila pengguna bersedia. Versi awalnya sudah dibuat untuk build uji bazar KMH (Desember 2026, belum dicoba di HP), dengan nama Muat Data dari Berkas dan Bagikan Data. Yang perlu diputuskan:
   - Privasi: berkas berisi semua catatan usaha. Perlu peringatan sebelum dibagikan, dan mungkin pilihan mengunci berkas dengan PIN.
   - Siapa yang boleh menyimpan dan memulihkan, kalau sudah ada peran.
   - Hubungannya dengan sinkron server: memulihkan berkas lama bisa bertabrakan dengan data di server.
