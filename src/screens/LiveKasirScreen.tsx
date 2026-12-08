@@ -5,6 +5,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { useKmhStore } from '../context/KmhStoreContext';
@@ -81,6 +82,13 @@ export const LiveKasirScreen: React.FC = () => {
     setOrderMode(true);
   }
   const { palette, scale, fontBold } = useAccessibleTheme();
+  // Huruf sangat besar (ukuran huruf HP dikali skala PeKa): teks dan tombol disusun atas-bawah,
+  // supaya kata dan angka rupiah tidak terpotong per kata di kolom yang sempit.
+  const { fontScale } = useWindowDimensions();
+  const stackRows = fontScale * scale >= 1.5;
+  const rowOrStack = stackRows ? styles.stacked : null;
+  // Tinggi bilah Ringkasan Transaksi, supaya produk paling bawah tidak tertutup bilah itu.
+  const [bottomBarHeight, setBottomBarHeight] = useState(0);
 
   const [unitFilter, setUnitFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -750,13 +758,13 @@ export const LiveKasirScreen: React.FC = () => {
   return (
     <View style={[styles.root, { backgroundColor: palette.bgPage }]}>
       <ScrollView
-        contentContainerStyle={{ padding: 14, paddingBottom: 150 }}
+        contentContainerStyle={{ padding: 14, paddingBottom: Math.max(150, bottomBarHeight + 24) }}
         keyboardShouldPersistTaps="handled"
       >
         {/* ZONA 1: STATUS SHIFT & FILTER UNIT CEPAT */}
         <A11yCard style={{ backgroundColor: palette.bgElevated }}>
-          <View style={styles.rowBetween}>
-            <View style={{ flex: 1, marginRight: 8 }}>
+          <View style={[styles.rowBetween, rowOrStack]}>
+            <View style={stackRows ? { marginBottom: 10 } : { flex: 1, marginRight: 8 }}>
               <A11yText variant="subheading" isHeader>
                 {activeShift
                   ? `Sesi Aktif: ${activeShift.eventName}`
@@ -807,14 +815,14 @@ export const LiveKasirScreen: React.FC = () => {
               <A11yText variant="caption" color={palette.textSecondary} style={{ marginBottom: 8 }}>
                 Nota terakhir: {lastRecordedSale.invoiceNumber} ({formatRp(lastRecordedSale.totalAmount)})
               </A11yText>
-              <View style={styles.reprintButtons}>
+              <View style={[styles.reprintButtons, rowOrStack]}>
               <A11yButton
                 compact
                 variant="outline"
                 label="Riwayat Nota"
                 accessibilityHint="Melihat, mencetak ulang, atau membatalkan nota"
                 onPress={() => setHistoryOpen(true)}
-                style={{ flex: 1, marginRight: 8 }}
+                style={stackRows ? { marginBottom: 8 } : { flex: 1, marginRight: 8 }}
               />
               <A11yButton
                 compact
@@ -825,7 +833,7 @@ export const LiveKasirScreen: React.FC = () => {
                   const res = await printSaleReceiptBluetooth(lastRecordedSale, printer);
                   notify(res.message, res.ok ? 'success' : 'error');
                 }}
-                style={{ flex: 1 }}
+                style={stackRows ? undefined : { flex: 1 }}
               />
               </View>
             </View>
@@ -945,9 +953,14 @@ export const LiveKasirScreen: React.FC = () => {
                 onPress={() => handleAddOne(item)}
                 // Jalan pintas untuk pengguna mahir; semuanya juga ada sebagai tombol yang terlihat.
                 {...actionProps(actionSheet, item.name, lineActions(item, lines))}
-                style={[styles.menuTapZone, { minHeight: Math.round(54 * scale) }]}
+                style={[styles.menuTapZone, rowOrStack, { minHeight: Math.round(54 * scale) }]}
               ><A11yGroup>
-                <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden aria-hidden style={{ flex: 1, paddingRight: 10 }}>
+                <View
+                  importantForAccessibility="no-hide-descendants"
+                  accessibilityElementsHidden
+                  aria-hidden
+                  style={stackRows ? { marginBottom: 10 } : { flex: 1, paddingRight: 10 }}
+                >
                   <A11yText variant="subheading">{item.name}</A11yText>
                   <A11yText variant="caption" color={palette.textSecondary}>
                     {formatRp(item.sellingPrice)} / {item.unitLabel}
@@ -1028,6 +1041,7 @@ export const LiveKasirScreen: React.FC = () => {
 
       {/* ZONA 3: BAR RINGKASAN TRANSAKSI DI BAWAH (DIBACA UTUH SAAT SWIPE!) */}
       <View
+        onLayout={(e) => setBottomBarHeight(e.nativeEvent.layout.height)}
         style={[
           styles.bottomBarWrap,
           {
@@ -1987,6 +2001,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  stacked: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
   },
   qtyBadge: {
     paddingHorizontal: 14,

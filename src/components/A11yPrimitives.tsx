@@ -12,7 +12,6 @@ import React, {
 } from 'react';
 import {
   Keyboard,
-  KeyboardAvoidingView,
   Platform,
   Pressable,
   StyleProp,
@@ -32,6 +31,7 @@ import {
   NativeTextField,
   NativeTextFieldHandle,
 } from '../../modules/native-text-field';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FONT, getScaleMultiplier, getThemePalette, ThemePalette } from '../theme/themeTokens';
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react-native';
 import { NoticeMessage, redeliverNotice, registerNoticeListener } from '../services/a11yFeedback';
@@ -511,12 +511,32 @@ export const A11ySheetBackdrop: React.FC<{
   style?: StyleProp<ViewStyle>;
 }> = ({ children, style }) => {
   const { palette } = useAccessibleTheme();
+  // Modal di Android digambar sampai di bawah bilah navigasi HP (edge-to-edge). KeyboardAvoidingView
+  // tidak konsisten di sini: kadang memberi jarak setinggi bilah navigasi, kadang tidak, sehingga tombol
+  // paling bawah bisa tertutup. Jarak bawah dihitung sendiri: tinggi keyboard saat muncul, selain itu
+  // tinggi bilah navigasi.
+  const insets = useSafeAreaInsets();
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+  useEffect(() => {
+    const show = Keyboard.addListener('keyboardDidShow', (e) => setKeyboardHeight(e.endCoordinates.height));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setKeyboardHeight(0));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
   return (
-    <KeyboardAvoidingView behavior="padding" style={[styles.sheetBackdrop, { backgroundColor: palette.scrim }, style]}>
+    <View
+      style={[
+        styles.sheetBackdrop,
+        { backgroundColor: palette.scrim, paddingBottom: Math.max(keyboardHeight, insets.bottom) },
+        style,
+      ]}
+    >
       <A11yForm>{children}</A11yForm>
       {/* Lembar (Modal) tampil di atas kotak pesan utama, jadi tiap lembar punya kotak pesannya sendiri. */}
       <NoticeHost />
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 
