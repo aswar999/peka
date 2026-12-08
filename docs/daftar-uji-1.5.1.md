@@ -1,6 +1,6 @@
 # Daftar Uji PeKa 1.5.1 dan 1.5.2
 
-Daftar ini untuk mencoba perubahan 1.5.1 di HP sungguhan. Versi 1.5.2 tidak mengubah fitur, hanya cara APK dikemas, jadi bagian A sampai G tetap berlaku. Pemeriksaan khusus 1.5.2 ada di bagian H. Sasarannya kriteria PeKa: mudah dipakai dengan TalkBack dan oleh pengguna low vision, terasa profesional, cocok untuk pemula maupun yang sudah mahir, dan setiap angka bisa dilacak dan dipercaya.
+Daftar ini untuk mencoba perubahan 1.5.1 di HP sungguhan. Versi 1.5.2 tidak mengubah fitur, hanya cara APK dikemas, jadi bagian A sampai G tetap berlaku. Pemeriksaan khusus 1.5.2 ada di bagian H. Fitur 1.3.0 sampai 1.5.0 yang dikerjakan lewat Remote Control dan belum pernah dicoba di HP ada di bagian I. Sasarannya kriteria PeKa: mudah dipakai dengan TalkBack dan oleh pengguna low vision, terasa profesional, cocok untuk pemula maupun yang sudah mahir, dan setiap angka bisa dilacak dan dipercaya.
 
 Cara memakai daftar ini:
 - Setiap butir berisi langkah, lalu hasil yang seharusnya. Tandai lulus atau gagal, dan catat HP, versi Android, tema, dan ukuran huruf bila gagal.
@@ -102,3 +102,40 @@ Mulai 1.5.2 hanya ada satu APK untuk semua HP, sekitar 28 MB, dan pustaka bawaan
 2. Coba di HP lama 32-bit bila ada. Seharusnya berkas yang sama bisa dipasang dan dibuka, tanpa perlu APK khusus.
 3. Dari PeKa 1.5.1, tekan Cek Pembaruan. Seharusnya pembaruan ke 1.5.2 berhasil, dan nota, produk, stok, serta pengaturan tetap ada.
 4. Fitur yang memakai bagian bawaan HP tetap jalan: suara antarmuka, cetak struk lewat Bluetooth, serta kamera dan galeri untuk foto produk.
+
+## I. Fitur 1.3.0 sampai 1.5.0 yang belum dicoba di HP
+
+Fitur-fitur ini dibuat 3 sampai 5 Desember 2026 lewat Remote Control, jadi baru diuji dengan tes otomatis dan penguji simulasi. Beberapa sudah tersentuh di bagian A sampai G, tapi alurnya belum dicoba utuh. Coba dengan TalkBack menyala. Data contoh di Pengaturan memudahkan karena sudah berisi data untuk fitur-fitur ini.
+
+Bantu Hitung dan harga:
+1. Pengaturan, Bantu Hitung, hitung harga jual: isi nama barang, modal, dan biaya lain, lalu Simpan ke Produk. Seharusnya harga tersimpan di produk itu, dan setiap langkah bisa diulang dengan tombol Kembali.
+2. Bantu Hitung, gaji karyawan: pilih provinsi lewat Cari provinsi, isi jam dan hari kerja, lalu Isi dari Catatan 30 Hari. Seharusnya angka penjualan terisi dari catatan, provinsi diingat untuk lain kali, dan hasilnya memberi batas bawah gaji dari angka BPS provinsi itu beserta tiga pilihan cara membayar.
+3. Bantu Hitung, bagi hasil acara: Buat Acara, tambah anggota, catat sisa barang rusak, lalu Catat Pencairan. Seharusnya bagian tiap anggota dan kas usaha terlihat, dan Bagikan Ringkasan ke Tim membuka lembar berbagi.
+4. Tab Produk, kartu produk yang modal penuhnya di atas harga jual. Seharusnya ada keterangan rugi dan tombol Kenapa rugi, yang membuka rincian modal bahan, biaya lain, dan bagi hasil.
+
+Tempat jualan dan acara:
+5. Buka Shift di lokasi tetap, lalu di acara. Acara bisa dibuat sebelum hari H dan berlanjut beberapa hari. Seharusnya Keuangan menampilkan laba per tempat, dan sisa barang rusak di acara dibebankan ke acara itu.
+6. Pesanan yang diterima saat acara. Seharusnya pesanan tercatat untuk tempat tetap dengan tanggal kejadiannya, bukan untuk acara.
+
+Mulai memakai PeKa:
+7. Pengaturan, Saldo Awal, untuk usaha yang sudah berjalan. Coba versi singkat, lalu Isi Versi Lengkap. Langkah yang tidak ada isinya bisa dilewati. Seharusnya uang, stok, alat, piutang, utang, dan sisa pinjaman masuk ke laporan sejak tanggal mulai, dan Cek rumus modal tidak berselisih.
+
+Daftar dan tindakan:
+8. Di setiap daftar (produk, bahan, nota, pesanan, buku kas): ketuk baris, lalu tombol Pilihan. Seharusnya ketuk baris menjalankan tindakan yang paling sering atau membuka lembar Pilihan, tidak ada lagi menu Tindakan, dan TalkBack tidak membaca tombol ganda.
+9. Catat Uang Keluar dengan Foto Nota, ambil dari kamera lalu dari galeri. Seharusnya foto tersimpan, bisa dibuka lagi dari catatan buku kas, dan tetap ada sesudah PeKa ditutup.
+10. Di Keuangan, ketuk satu angka laporan, misalnya penjualan atau beban. Seharusnya rinciannya terbuka sampai ke catatan asalnya.
+11. Catat Uang Masuk berupa pinjaman, lalu berupa hibah dan bantuan. Seharusnya pinjaman menjadi utang, bukan pendapatan, dan hibah tercatat di luar laba usaha.
+
+Pesanan dan produksi:
+12. Layar Pesanan: buat beberapa pesanan untuk minggu ini dan bulan depan. Seharusnya pesanan dikelompokkan per bulan, ada rekap 7 hari ke depan, rekap yang perlu disiapkan, dan tanda untuk pesanan yang perlu dikonfirmasi. Coba juga Batalkan Pesanan dengan alasan.
+13. Catat Produksi dari layar Pesanan atau tab Stok, dengan batas simpan. Seharusnya stok barang jadi bertambah, bahan berkurang, dan batas simpannya diingat untuk produksi berikutnya.
+
+Diskon dan promo:
+14. Pengaturan, Diskon dan Promo: Tambah Promo dalam persen dan dalam rupiah, dengan potongan paling banyak per nota. Pakai di Kasir. Seharusnya struk dan laporan merinci potongan per promo.
+15. Promo pada produk yang punya bagi hasil petugas, lalu ubah pilihan "Bagian terapis atau barista dihitung". Seharusnya bagian petugas mengikuti pilihan itu, misalnya Dari harga normal berarti terapis atau barista tetap dapat bagian penuh walau ada diskon.
+
+Notifikasi, bantuan, dan identitas:
+16. Pengaturan, Notifikasi dan Pengingat: nyalakan pengingat pesanan, lalu buat pesanan untuk besok. Seharusnya notifikasi muncul di waktunya, dan Sembunyikan rupiah dan nama pelanggan berlaku.
+17. Saat ada versi baru, ketuk kotak Pembaruan. Seharusnya Apa yang Baru terbuka dengan daftar perubahan yang terbaca TalkBack, lalu bisa memilih memperbarui sekarang atau nanti.
+18. Pengaturan, Tiket Bantuan: kirim satu laporan uji. Seharusnya ada pesan terkirim, dan isinya tidak memuat data usaha.
+19. Layar sambutan dan Pengaturan, Tentang PeKa. Seharusnya tagline dan teks terbaca utuh, dan Aswar disebut sebagai pembuat.
