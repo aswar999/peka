@@ -67,6 +67,12 @@ export interface UnitOption {
 type UnitSource = Pick<RawMaterial, 'recipeUnit' | 'purchaseUnit' | 'conversionFactor' | 'packUnits'>;
 
 /** Semua satuan yang bisa dipakai untuk bahan ini, dari yang terkecil. */
+/** Satuan beli lama. "-" dipakai untuk bahan yang dibuat sendiri (tidak dibeli), jadi bukan nama kemasan. */
+function legacyPurchaseUnit(m: UnitSource): string {
+  const name = cleanUnitName(m.purchaseUnit || '');
+  return /^[-–—]*$/.test(name) ? '' : name;
+}
+
 export function materialUnits(m: UnitSource): UnitOption[] {
   const base = cleanUnitName(m.recipeUnit) || 'buah';
   const std = findStd(base);
@@ -90,7 +96,7 @@ export function materialUnits(m: UnitSource): UnitOption[] {
   }
   const packs: PackUnit[] = [...(m.packUnits || [])];
   // Satuan beli lama menjadi kemasan, kecuali satuan baku sekeluarga yang sudah dikenali.
-  const legacy = cleanUnitName(m.purchaseUnit || '');
+  const legacy = legacyPurchaseUnit(m);
   const legacyStd = legacy ? findStd(legacy) : null;
   if (legacy && m.conversionFactor > 0 && !(legacyStd && std && legacyStd.family === std.family)) {
     packs.unshift({ name: legacy, factor: m.conversionFactor });
@@ -140,7 +146,7 @@ export function toBaseQty(m: UnitSource, qty: number, unitName: string): number 
 
 /** Satuan beli lama (mis. "kg" untuk bahan bersatuan gram), dipakai sebagai pilihan awal belanja. */
 export function defaultPurchaseUnit(m: UnitSource): string {
-  const legacy = cleanUnitName(m.purchaseUnit || '');
+  const legacy = legacyPurchaseUnit(m);
   return (legacy && findUnit(m, legacy)?.name) || baseUnitName(m);
 }
 

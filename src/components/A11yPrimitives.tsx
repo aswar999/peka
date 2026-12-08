@@ -21,6 +21,7 @@ import {
   TextInputInstance,
   TextInputProps,
   TextStyle,
+  useWindowDimensions,
   View,
   ViewStyle,
 } from 'react-native';
@@ -55,6 +56,16 @@ export function useAccessibleTheme(): {
     fontSemibold: a11y.useDyslexicFont ? 'OpenDyslexic-Bold' : FONT.semibold,
     fontBold: a11y.useDyslexicFont ? 'OpenDyslexic-Bold' : FONT.bold,
   };
+}
+
+/**
+ * Huruf sangat besar (ukuran huruf HP dikali skala PeKa). Baris yang berisi teks dan tombol
+ * sebaiknya disusun atas-bawah, supaya kata dan angka rupiah tidak terpotong per kata.
+ */
+export function useStackedLayout(): boolean {
+  const { scale } = useAccessibleTheme();
+  const { fontScale } = useWindowDimensions();
+  return fontScale * scale >= 1.5;
 }
 
 /**
@@ -604,6 +615,7 @@ export const A11ySwitchRow: React.FC<{
   onValueChange: (next: boolean) => void;
 }> = ({ label, description, value, onValueChange }) => {
   const { palette, scale, fontRegular, fontSemibold } = useAccessibleTheme();
+  const stacked = useStackedLayout();
   return (
     <Pressable
       accessibilityRole="switch"
@@ -611,9 +623,13 @@ export const A11ySwitchRow: React.FC<{
       accessibilityHint={description}
       accessibilityState={{ checked: value }}
       onPress={() => onValueChange(!value)}
-      style={[rowStyles.row, { borderColor: palette.border, minHeight: Math.round(56 * scale) }]}
+      style={[
+        rowStyles.row,
+        stacked ? { flexDirection: 'column', alignItems: 'flex-start' } : null,
+        { borderColor: palette.border, minHeight: Math.round(56 * scale) },
+      ]}
     >
-      <View {...HIDDEN_FROM_A11Y} style={{ flex: 1, marginRight: 12 }}>
+      <View {...HIDDEN_FROM_A11Y} style={stacked ? { alignSelf: 'stretch', marginBottom: 10 } : { flex: 1, marginRight: 12 }}>
         <Text style={{ fontFamily: fontSemibold, fontSize: Math.round(19 * scale), color: palette.textPrimary }}>
           {label}
         </Text>
@@ -625,6 +641,7 @@ export const A11ySwitchRow: React.FC<{
           </Text>
         ) : null}
       </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
       <View
         importantForAccessibility="no-hide-descendants" aria-hidden
         accessibilityElementsHidden
@@ -643,6 +660,7 @@ export const A11ySwitchRow: React.FC<{
       >
         {value ? 'Aktif' : 'Mati'}
       </Text>
+      </View>
     </Pressable>
   );
 };

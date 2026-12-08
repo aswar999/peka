@@ -87,3 +87,9 @@ test('stok dipecah ke kemasan untuk hitung ulang beberapa tingkat', () => {
   // Dijumlahkan kembali sama dengan stok semula.
   assert.equal(r.packs.reduce((a, p) => a + p.count * p.factor, 0) + r.rest, 53);
 });
+
+test('bahan olahan dengan satuan beli "-" ditulis dengan satuan resepnya', () => {
+  const espresso = { recipeUnit: 'ml', purchaseUnit: '-', conversionFactor: 1 };
+  assert.equal(formatQty(espresso, 40), '40 ml');
+  assert.ok(!materialUnits(espresso).some((u) => u.name === '-'));
+});

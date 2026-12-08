@@ -5,7 +5,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  useWindowDimensions,
   View,
 } from 'react-native';
 import { useKmhStore } from '../context/KmhStoreContext';
@@ -16,7 +15,7 @@ import {
   A11yField,
   A11yText,
   useAccessibleTheme,
-  A11ySwitchRow, A11yGroup, A11yChoice } from '../components/A11yPrimitives';
+  A11ySwitchRow, A11yGroup, A11yChoice, useStackedLayout } from '../components/A11yPrimitives';
 import { applyStaffPricing, hasStaffTerms, usedFreeAllowance } from '../utils/staffPricing';
 import { eventRunningToday, listPlaces, parseDayInput, placeKind } from '../utils/eventShare';
 import { cleanDueTime, describeDueDay, dueDateFromToday, dueWords, groupOpenOrders, needsConfirmation, orderGroupLabel } from '../utils/orders';
@@ -84,8 +83,7 @@ export const LiveKasirScreen: React.FC = () => {
   const { palette, scale, fontBold } = useAccessibleTheme();
   // Huruf sangat besar (ukuran huruf HP dikali skala PeKa): teks dan tombol disusun atas-bawah,
   // supaya kata dan angka rupiah tidak terpotong per kata di kolom yang sempit.
-  const { fontScale } = useWindowDimensions();
-  const stackRows = fontScale * scale >= 1.5;
+  const stackRows = useStackedLayout();
   const rowOrStack = stackRows ? styles.stacked : null;
   // Tinggi bilah Ringkasan Transaksi, supaya produk paling bawah tidak tertutup bilah itu.
   const [bottomBarHeight, setBottomBarHeight] = useState(0);
@@ -149,8 +147,9 @@ export const LiveKasirScreen: React.FC = () => {
 
   // Modal Buka/Tutup Shift Laci Kasir
   const [shiftModalOpen, setShiftModalOpen] = useState(false);
-  const [shiftCashierInput, setShiftCashierInput] = useState('Kasir');
-  const [shiftEventInput, setShiftEventInput] = useState(DEFAULT_PLACE);
+  // Kosong, bukan berisi kata bawaan: ketikan tidak tersambung ke kata itu (mis. "KasirBudi").
+  const [shiftCashierInput, setShiftCashierInput] = useState('');
+  const [shiftEventInput, setShiftEventInput] = useState('');
   const [menuEditorOpen, setMenuEditorOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   // Uang muka Pre-Order bisa dibayar tunai, QRIS, atau transfer -> masuk ke dompet yang sesuai
@@ -1873,12 +1872,14 @@ export const LiveKasirScreen: React.FC = () => {
               <>
                 <A11yField
                   label="Nama Kasir Bertugas"
+                  placeholder="boleh kosong, mis. Budi"
                   value={shiftCashierInput}
                   onChangeText={setShiftCashierInput}
                 />
                 <A11yField
                   label="Nama Lokasi atau Acara"
                   helperText="Pakai nama yang sama untuk acara yang sama, supaya penjualan dan biayanya terkumpul di Bagi Hasil Acara."
+                  placeholder={`boleh kosong, ditulis ${DEFAULT_PLACE}`}
                   value={shiftEventInput}
                   onChangeText={setShiftEventInput}
                 />
@@ -1947,7 +1948,7 @@ export const LiveKasirScreen: React.FC = () => {
                     onPress={() => {
                       const modalAwal = parseInt(shiftCashInput.replace(/\D/g, '') || '0', 10);
                       if (typedPlaceIsNew) addPlannedEvent(shiftEventInput.trim(), { kind: newPlaceKind });
-                      openNewShift(shiftCashierInput, shiftEventInput.trim() || DEFAULT_PLACE, modalAwal, shiftStockSource);
+                      openNewShift(shiftCashierInput.trim() || 'Kasir', shiftEventInput.trim() || DEFAULT_PLACE, modalAwal, shiftStockSource);
                       setShiftModalOpen(false);
                       notify('Shift kasir baru dibuka', 'success');
                     }}
