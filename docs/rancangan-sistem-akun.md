@@ -21,7 +21,8 @@ Dokumen ini menjelaskan cara PeKa dipakai oleh satu usaha dengan beberapa orang 
 - Biaya: gratis untuk pemakaian sendiri dan tim kecil, berbayar untuk tim besar dan banyak tempat. Sementara itu ada donasi. Harga diputuskan nanti.
 - Server dikelola InfiArtt, dirawat Divisi Teknologi InfiArtt, memakai sistem akun dan API InfiArtt dengan MySQL.
 - Salinan Drive dikirim dari HP pemilik, bukan dari server. Server tidak menyimpan kunci akses Drive siapa pun.
-- Keputusan soal "semua fitur jalan tanpa internet" baru diambil setelah akun dan sinkron selesai.
+- Pembagian kerja server dan HP memakai jalan tengah (8 Desember 2026). Server menjadi sumber kebenaran untuk akun, peran dan hak akses, laporan gabungan, dan data antar-HP. HP tetap bisa mencatat penjualan, uang masuk dan keluar, serta mutasi stok tanpa internet, lalu mengirimnya saat tersambung lagi. Alasannya: kasir dipakai di bazar, pasar, dan stan acara yang sinyalnya sering hilang, mode tanpa akun tetap ada, dan setiap ketukan tidak boleh menunggu jawaban server, terutama bagi pengguna TalkBack.
+- Fitur lain yang belum jelas perlu internet atau tidak, misalnya mengubah peran atau melihat laporan gabungan, diputuskan saat akun dan sinkron dikerjakan.
 
 ## Peran dan hak akses
 
@@ -134,6 +135,16 @@ Aturan tambahan:
 ### Nomor struk (sudah dikerjakan)
 
 Setiap HP bisa punya kode satu huruf, misalnya A atau B. Nomor struk menjadi INV-20261204-A001 dan INV-20261204-B001, dan urutannya dihitung per HP, jadi nomornya tidak pernah sama. HP tanpa kode tetap memakai bentuk lama, INV-20261204-001. Kodenya nanti diberikan server saat HP didaftarkan.
+
+### Data yang dipulihkan Android
+
+PeKa tidak mematikan Pencadangan Otomatis Android (allowBackup bawaan Expo menyala). Data PeKa ikut tersimpan di Google Drive pengguna dan pulih sendiri saat PeKa dipasang ulang atau dipindah ke HP baru. Ini ditemukan saat uji 1.5.2: pemasangan baru di HP yang pernah memakai PeKa langsung berisi data lama.
+
+Untuk mode tanpa akun, ini jaring pengaman yang berguna, jadi untuk sekarang tetap menyala. Setelah ada server, aturannya:
+
+1. Setiap catatan punya id unik, jadi server memperlakukan catatan dengan id yang sudah ada sebagai catatan yang sama, bukan catatan baru. Mengirim ulang catatan yang sama aman dan tidak membuat angka dobel.
+2. Saat masuk akun di HP yang datanya baru dipulihkan, HP menarik data dari server lebih dulu. Catatan pulihan yang belum ada di server hanya dikirim bila nomor usahanya sama dengan usaha yang sedang dibuka.
+3. Saat sinkron server berjalan, pencadangan Android untuk pengguna berakun dipertimbangkan untuk dimatikan, karena datanya sudah aman di server. Waktu yang paling pas adalah bersama pindah ke identitas aplikasi InfiArtt (1.5.3 atau sesudahnya). Cadangan dari aplikasi lama memang tidak akan pulih ke aplikasi dengan identitas baru.
 
 ## Salinan ke Google Drive
 
@@ -288,7 +299,7 @@ Sementara itu, diskon persen, promo tersimpan, dan pilihan bagi hasil saat disko
 7. Uji coba dengan usaha teman-teman KMH.
 8. Notifikasi per peran, kabar kejadian dari server.
 9. Pelanggan dan member: daftar pelanggan, kartu member, dan paket bayar di muka.
-10. Setelah itu baru diputuskan: fitur tanpa internet, masuk lewat nomor HP, sinkron foto, dan harga versi berbayar.
+10. Setelah itu baru diputuskan: fitur selain pencatatan yang perlu atau tidak perlu internet, masuk lewat nomor HP, sinkron foto, dan harga versi berbayar.
 
 ## Pertanyaan yang masih terbuka
 
