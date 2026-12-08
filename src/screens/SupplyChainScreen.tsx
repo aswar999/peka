@@ -369,10 +369,8 @@ export const SupplyChainScreen: React.FC = () => {
         label="Tolak penjualan bila bahan habis"
         description="Bawaannya mati: penjualan tetap dicatat walau stok tercatat habis, lalu Kasir memberi tahu supaya stok diperiksa."
         value={Boolean(state.blockSaleWhenOut)}
-        onValueChange={(on) => {
-          setBlockSaleWhenOut(on);
-          notify(on ? 'Aktif. Penjualan ditolak bila bahan tercatat habis' : 'Mati. Penjualan tetap dicatat walau bahan tercatat habis', 'success');
-        }}
+        // Seperti sakelar lain (gaya infiApp): TalkBack sendiri menyebut keadaannya, tanpa pengumuman tambahan.
+        onValueChange={setBlockSaleWhenOut}
       />
 
       {/* PERINGATAN REORDER POINT (STOK MENIPIS) */}
